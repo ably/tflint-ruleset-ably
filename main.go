@@ -10,9 +10,10 @@ func main() {
 	plugin.Serve(&plugin.ServeOpts{
 		RuleSet: &tflint.BuiltinRuleSet{
 			Name:    "ably",
-			Version: "0.1.0",
+			Version: "0.3.0",
 			Rules: []tflint.Rule{
 				rules.NewRightmostOperatorRule(),
+				rules.NewProviderMinimumMajorRule(),
 			},
 		},
 	})

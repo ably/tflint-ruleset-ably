@@ -54,6 +54,18 @@ plugin "ably" {
 |Name|Description|Severity|
 | --- | --- | --- |
 |rightmost_operator_rule|Rule for enforcing required_provider version format: `~> x.y`|WARNING|
+|provider_minimum_major|Rule for rejecting required_provider version constraints that admit a release older than a configured major. Disabled by default|ERROR|
+
+`provider_minimum_major` takes the minimum major per provider source, in `namespace/type` form:
+
+```hcl
+rule "provider_minimum_major" {
+  enabled = true
+  minimum_major = {
+    "hashicorp/aws" = 6
+  }
+}
+```
 
 ## Building the plugin
 
